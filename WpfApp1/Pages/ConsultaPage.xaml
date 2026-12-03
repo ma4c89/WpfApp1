@@ -1,0 +1,179 @@
+﻿<Page x:Class="WpfApp1.Pages.ConsultaPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Consultar Produtos"
+      Background="#F1F5F9">
+
+    <Grid Margin="25">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- CABEÇALHO -->
+        <Grid Grid.Row="0" Margin="0,0,0,25">
+
+            <StackPanel>
+                <TextBlock Text="Consultar Produtos"
+                           FontSize="27"
+                           FontWeight="Bold"
+                           Foreground="#0F172A"/>
+
+                <TextBlock Text="Consulte e visualize os produtos cadastrados no estoque."
+                           FontSize="14"
+                           Foreground="#64748B"
+                           Margin="0,6,0,0"/>
+            </StackPanel>
+
+            <Button Content="← Voltar ao Menu"
+                    Width="150"
+                    Height="40"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Background="White"
+                    Foreground="#2563EB"
+                    BorderBrush="#CBD5E1"
+                    BorderThickness="1"
+                    FontWeight="SemiBold"
+                    Cursor="Hand"
+                    Click="BtnVoltar_Click"/>
+
+        </Grid>
+
+        <!-- PESQUISA -->
+        <Border Grid.Row="1"
+                Background="White"
+                CornerRadius="12"
+                Padding="20"
+                Margin="0,0,0,20"
+                BorderBrush="#E2E8F0"
+                BorderThickness="1">
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="130"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBox x:Name="txtPesquisa"
+                         Height="42"
+                         FontSize="14"
+                         Padding="12"
+                         VerticalContentAlignment="Center"
+                         BorderBrush="#CBD5E1"
+                         BorderThickness="1"
+                         Margin="0,0,12,0"/>
+
+                <Button Grid.Column="1"
+                        Content="Pesquisar"
+                        Height="42"
+                        Background="#2563EB"
+                        Foreground="White"
+                        FontWeight="Bold"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        Click="BtnPesquisar_Click"/>
+
+            </Grid>
+        </Border>
+
+        <!-- TABELA -->
+        <Border Grid.Row="2"
+                Background="White"
+                CornerRadius="12"
+                Padding="15"
+                BorderBrush="#E2E8F0"
+                BorderThickness="1">
+
+            <DataGrid x:Name="dgProdutos"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      CanUserAddRows="False"
+                      CanUserDeleteRows="False"
+                      SelectionMode="Single"
+                      GridLinesVisibility="Horizontal"
+                      HeadersVisibility="Column"
+                      RowHeight="42"
+                      FontSize="13"
+                      Background="White"
+                      BorderThickness="0"
+                      HorizontalGridLinesBrush="#E2E8F0"
+                      VerticalGridLinesBrush="#E2E8F0">
+
+                <!-- CABEÇALHOS -->
+                <DataGrid.ColumnHeaderStyle>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="Background" Value="#1E3A8A"/>
+                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="FontWeight" Value="Bold"/>
+                        <Setter Property="Height" Value="45"/>
+                        <Setter Property="Padding" Value="5"/>
+                        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                        <Setter Property="VerticalContentAlignment" Value="Center"/>
+                    </Style>
+                </DataGrid.ColumnHeaderStyle>
+
+                <!-- COLUNAS -->
+                <DataGrid.Columns>
+
+                    <DataGridTextColumn Header="ID"
+                                        Binding="{Binding Id}"
+                                        Width="60"/>
+
+                    <DataGridTextColumn Header="Nome"
+                                        Binding="{Binding Nome}"
+                                        Width="*"/>
+
+                    <DataGridTextColumn Header="Descrição"
+                                        Binding="{Binding Descricao}"
+                                        Width="*"/>
+
+                    <DataGridTextColumn Header="Preço"
+                                        Binding="{Binding Preco, StringFormat={}{0:C2}}"
+                                        Width="110"/>
+
+                    <DataGridTextColumn Header="Quantidade"
+                                        Binding="{Binding Quantidade}"
+                                        Width="110"/>
+
+                    <DataGridTextColumn Header="Estoque Mínimo"
+                                        Binding="{Binding EstoqueMinimo}"
+                                        Width="120"/>
+
+                    <DataGridTextColumn Header="Data de Cadastro"
+                                        Binding="{Binding DataCadastro, StringFormat={}{0:dd/MM/yyyy HH:mm}}"
+                                        Width="160"/>
+
+                </DataGrid.Columns>
+
+                <!-- CENTRALIZAR VALORES -->
+                <DataGrid.CellStyle>
+                    <Style TargetType="DataGridCell">
+                        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                        <Setter Property="VerticalContentAlignment" Value="Center"/>
+                    </Style>
+                </DataGrid.CellStyle>
+
+                <!-- LINHAS -->
+                <DataGrid.RowStyle>
+                    <Style TargetType="DataGridRow">
+                        <Setter Property="Background" Value="White"/>
+
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#EFF6FF"/>
+                            </Trigger>
+                        </Style.Triggers>
+
+                    </Style>
+                </DataGrid.RowStyle>
+
+            </DataGrid>
+
+        </Border>
+
+    </Grid>
+
+</Page>
